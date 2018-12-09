@@ -1,0 +1,13 @@
+Welcome to the dupmn FAQs (work in progress), here you should see most of the technical questions that are not explained in the readme.
+
+Note that the word `mycoin` will be used as a substitute of your actual used coin like `CARDbuyers`, `savenode`, `cryptoflow`, etc.
+
+### What does the readme mean with "main node" or "main instance" ?
+The dupmn script won't create the first masternode for you, that means that first you have to install your `mycoin` masternode and then you can create more masternodes of `mycoin` in the same VPS, which are considered as "duplicated instances" or just "dupes".
+
+### Does the script modify my main node ?
+No, the script is only allowed to modify the dupes, this is done for safety reasons, yet some actions will use commands from the main node (per example generate a private key), but this won't actually modify the main node.
+
+### What's the RPC port and why is different than the port that I must put in the masternode.conf file ?
+The RPC (Remote Procedure Calls) port is the port used to send commands to your `mycoin` masternode, not the port used to communicate with the network, in a technical way, you send commands to the wallet via localhost:RPC_PORT while the wallet is connected with the network via IP_ADDRESS:PORT, this means that all your dupes will need to have the same port than the main node in the masternode.conf file.
+
