@@ -16,3 +16,5 @@ Type this `which mycoind` or this `which mycoin-cli` on your VPS, they're usuall
 
 ### How do I know if `mycoin` requires a different IP for each node ?
 Create a dupe of `mycoin`, after the dupe is fully synced with the chain, using `mycoin-cli masternode status` will show a message saying "`mycoin` is not listening to the network" or something similar. Still working on a easy way to use this script with different IPs for nodes with this restriction.
+
+`TO DO: Indexed base problem type + indexing related type question, add technical MN answers + script generated files/dirs`
