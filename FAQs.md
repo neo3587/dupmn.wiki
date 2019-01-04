@@ -1,4 +1,4 @@
-Welcome to the dupmn Wiki (work in progress), here you should see most of the technical questions that are not explained in the readme.
+Welcome to the dupmn FAQs (work in progress), here you should see most of the technical questions that are not explained in the readme.
 
 Note that the word `mycoin` will be used as a substitute of your actual used coin like `CARDbuyers`, `savenode`, `cryptoflow`, etc.
 
