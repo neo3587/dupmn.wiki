@@ -1,12 +1,23 @@
+# dupmn FAQs
+
 Welcome to the dupmn FAQs (work in progress), here you should see most of the technical questions that are not explained in the readme.
 
 Note that the word `mycoin` will be used as a substitute of your actual used coin like `CARDbuyers`, `savenode`, `cryptoflow`, etc.
+
+# Index
+
+- [Basics](#basics)
+- [Troubleshooting](#troubleshooting)
+- [Tips and tricks](#tips-and-tricks)
+
+# <a name ="basics"></a> Basics
 
 ### What does the readme mean with "main node" or "main instance" ?
 The dupmn script won't create the first masternode for you, that means that first you have to install your `mycoin` masternode and then you can create more masternodes of `mycoin` in the same VPS, which are considered as "duplicated instances" or just "dupes".
 
 ### Does the script modify my main node ?
 No, the script is only allowed to modify the dupes, this is done for safety reasons, yet some actions will use commands from the main node (per example generate a private key), but this won't actually modify the main node.
+NOTE: Commands in beta state may modify the main node.
 
 ### What's the RPC port and why is different than the port that I must put in the masternode.conf file ?
 The RPC (Remote Procedure Calls) port is the port used to send commands to your `mycoin` masternode, not the port used to communicate with the network, in a technical way, you send commands to the wallet via localhost:RPC_PORT while the wallet is connected with the network via IP_ADDRESS:PORT, this means that all your dupes will need to have the same port than the main node in the masternode.conf file.
@@ -16,5 +27,14 @@ Type this `which mycoind` or this `which mycoin-cli` on your VPS, they're usuall
 
 ### How do I know if `mycoin` requires a different IP for each node ?
 Create a dupe of `mycoin`, after the dupe is fully synced with the chain, using `mycoin-cli masternode status` will show a message saying "`mycoin` is not listening to the network" or something similar. Still working on a easy way to use this script with different IPs for nodes with this restriction.
+
+# <a name ="troubleshooting"></a> Troubleshooting
+
+### Why some of my dupes shows the same output when using `mycoin-cli-all masternode status` ?
+That means that somehow you ended with 2 or more dupes using the same RPC port, so you're using the `masternode status` command to the same dupe, you can fix it by looking which nodes have the same RPC port with `dupmn list PROFILE_NAME` and then using `dupmn rpcchange PROFILE_NAME DUP_NUMBER` where `DUP_NUMBER` is a dupe that has the same rpc port than another dupe, repeat it until every dupe has a different RPC port.
+
+# <a name ="tips-and-tricks"></a> Tips and Tricks
+
+Every dupe makes a copy af the main node and then modifies some specific parameters, so if the main node .conf file has some addnodes, then they'll be copied to every new installed dupe.
 
 `TO DO: Indexed base problem type + indexing related type question, add technical MN answers + script generated files/dirs`
