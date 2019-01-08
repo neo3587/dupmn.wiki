@@ -2,7 +2,7 @@
 
 Welcome to the dupmn FAQs (work in progress), here you should see most of the technical questions that are not explained in the readme.
 
-Note that the word `mycoin` will be used as a substitute of your actual used coin like `CARDbuyers`, `savenode`, `cryptoflow`, etc.
+Note that the word `mycoin` will be used as a substitute of your actual used coin like `CARDbuyers`, `savenode`, `cryptoflow`, etc, and `N` will be a reference for any number (per example `mycoin-cli-N`).
 
 # Index
 
@@ -30,8 +30,11 @@ Create a dupe of `mycoin`, after the dupe is fully synced with the chain, using 
 
 # <a name ="troubleshooting"></a> Troubleshooting
 
+### Why some of my dupes are not syncing ?
+That's a pretty common issue with every existing masternode, you just need to add nodes, you just need to type `mycoin-cli-N addnode IP onetry`, the IPs are usually obtained from the coin explorer or just asking for addnodes in the coin discord, it's recommended to add a few nodes.
+
 ### Why some of my dupes shows the same output when using `mycoin-cli-all masternode status` ?
-That means that somehow you ended with 2 or more dupes using the same RPC port, so you're using the `masternode status` command to the same dupe, you can fix it by looking which nodes have the same RPC port with `dupmn list PROFILE_NAME` and then using `dupmn rpcchange PROFILE_NAME DUP_NUMBER` where `DUP_NUMBER` is a dupe that has the same rpc port than another dupe, repeat it until every dupe has a different RPC port.
+That means that somehow you ended with 2 or more dupes using the same RPC port, so you're using the `masternode status` command to the same dupe, you can fix it by looking which nodes have the same RPC port with `dupmn list PROFILE_NAME` and then using `dupmn rpcchange PROFILE_NAME N` where `N` is a dupe that has the same rpc port than another dupe, repeat it until every dupe has a different RPC port.
 
 # <a name ="tips-and-tricks"></a> Tips and Tricks
 
