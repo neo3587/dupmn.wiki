@@ -26,7 +26,7 @@ The RPC (Remote Procedure Calls) port is the port used to send commands to your 
 Type this `which mycoind` or this `which mycoin-cli` on your VPS, they're usually at `/usr/bin/` or `/usr/local/bin/`.
 
 ### How do I know if `mycoin` requires a different IP for each node ?
-Create a dupe of `mycoin`, after the dupe is fully synced with the chain, using `mycoin-cli masternode status` will show a message saying "`mycoin` is not listening to the network" or something similar. Still working on a easy way to use this script with different IPs for nodes with this restriction.
+Create a dupe of `mycoin`, after the dupe is fully synced with the chain, using `mycoin-cli masternode status` will show a message saying "`mycoin` is not listening to the network" or something similar. It can be fixed by having a 2nd IP and using `dupmn install PRODFILE_NAME IP`, yet please consider that this command stills in beta state.
 
 # <a name ="troubleshooting"></a> Troubleshooting
 
