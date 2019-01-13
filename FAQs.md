@@ -42,7 +42,7 @@ The dupmn script will generate the following folders and files (modifying them c
 - `/usr/bin/mycoind-all` : A reference to all the daemons of `mycoin`.
 - `/usr/bin/mycoin-cli-all` : A reference to all the clients of `mycoin`.
 - `/etc/systemd/system/mycoin-N.service` : The systemctl service for the dupe N.
-- /mnt/dupmn_swapfile` : The swapfile generated if you used `dupmn swapfile`.
+- `/mnt/dupmn_swapfile` : The swapfile generated if you used `dupmn swapfile`.
 
 # <a name = "troubleshooting"></a> Troubleshooting
 
