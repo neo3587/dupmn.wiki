@@ -23,9 +23,6 @@ NOTE: Commands in beta state may modify the main node.
 ### What's the RPC port and why is different than the port that I must put in the masternode.conf file ?
 The RPC (Remote Procedure Calls) port is the port used to send commands to your `mycoin` masternode, not the port used to communicate with the network, in a technical way, you send commands to the wallet via localhost:RPC_PORT while the wallet is connected with the network via IP_ADDRESS:PORT, this means that all your dupes will need to have the same port than the main node in the masternode.conf file.
 
-### Where can I find the location of `mycoind` or `mycoin-cli` for the COIN_PATH parameter ? 
-Type this `which mycoind` or this `which mycoin-cli` on your VPS, they're usually at `/usr/bin/` or `/usr/local/bin/`.
-
 ### How do I know if `mycoin` requires a different IP for each node ?
 Create a dupe of `mycoin`, after the dupe is fully synced with the chain, using `mycoin-cli masternode status` will show a message saying "`mycoin` is not listening to the network" or something similar. It can be fixed by having a 2nd IP and using `dupmn install PRODFILE_NAME IP`, yet please consider that this command stills in beta state.
 
