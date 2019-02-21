@@ -4,7 +4,7 @@
 
 **Profile addition:**
 
-<img src=https://i.imgur.com/rs0Eafv.png>
+<img src=https://i.imgur.com/K0Lnoug.png>
 
 **Creating a dupe:**
 
