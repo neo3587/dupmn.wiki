@@ -25,7 +25,7 @@ NOTE: Commands in beta state may modify the main node.
 The RPC (Remote Procedure Calls) port is the port used to send commands to your `mycoin` masternode, not the port used to communicate with the network, in a technical way, you send commands to the wallet via localhost:RPC_PORT while the wallet is connected with the network via IP_ADDRESS:PORT, this means that all your dupes will need to have the same port than the main node in the masternode.conf file.
 
 ### How do I know if `mycoin` requires a different IP for each node ?
-Create a dupe of `mycoin`, after the dupe is fully synced with the chain, using `mycoin-cli masternode status` will show a message saying "`mycoin` is not listening to the network" or something similar. It can be fixed by having a 2nd IP and using `dupmn install PRODFILE_NAME IP`, yet please consider that this command stills in beta state.
+Create a dupe of `mycoin`, after the dupe is fully synced with the chain, using `mycoin-cli masternode status` will show a message saying "`mycoin` is not listening to the network" or something similar. It can be fixed by having a 2nd IP and using the command `dupmn install prof_name -ip=IP`, yet please consider that this command stills in beta state.
 
 ### `mycoin` just got a mandatory update, how do I update the dupes ?
 The dupes shares the binaries (`mycoind` and `mycoin-cli`) with the main node, so just stop them before the update process with `dupmn systemctlall prof_name stop`, run the update process and start them again with `dupmn systemctlall prof_name start`.
