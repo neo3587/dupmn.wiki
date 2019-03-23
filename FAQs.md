@@ -1,6 +1,6 @@
 # dupmn FAQs
 
-Welcome to the dupmn FAQs (work in progress), here you should see most of the technical questions that are not explained in the readme.
+Welcome to the dupmn FAQs, here you should see most of the technical questions that are not explained in the readme.
 
 Note that the word `mycoin` will be used as a substitute of your actual used coin like `CARDbuyers`, `savenode`, `cryptoflow`, etc, `N` will be a reference for any number (per example `mycoin-cli-N`) and `prof_name` is a reference to the name that you gave to the profile with `dupmn profadd prof_file.dmn prof_name`.
 
