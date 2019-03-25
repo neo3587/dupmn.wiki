@@ -36,4 +36,24 @@ dupmn install prof_name -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnAhN
 dupmn install prof_name -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
+## dupmn reinstall <prof_name> <number> [params]
+
+Reinstalls a created dupe, works at the same way as [dupmn install](https://github.com/neo3587/dupmn/wiki/Commands/_edit#dupmn-install-prof_name-params) (including the optional parameters), the `<number>` parameter refers to the dupe number to reinstall, a number of a unexisting dupe will just cancel the reinstallation, the masternode private key won't change unless the `-privkey=PRIVATE_KEY` parameter is used.  
+
+**Usage examples:**  
+```
+dupmn install prof_name 1
+dupmn install prof_name 2 -bootstrap
+dupmn install prof_name 3 -ip=123.234.245.189
+dupmn install prof_name 1 -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ
+dupmn install prof_name 2 -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
+```
+
+## dupmn uninstall <prof_name> <number>
+
+Uninstalls a created dupe, the `<number>` parameter refers to the dupe number to reinstall, a number of a unexisting dupe will just cancel the uninstall, all the dupes with a higher number (if there are any) will be pushed to fit the hole made by the uninstallation (uninstalling the dupe 1, will make the dupe 2 to become the 1, the 3 to become the 2, the 4 to become the 3, etc). Optionally you can put `all` instead of a number to uninstall all the dupes.
+
+**Usage examples:**  
+`dupmn uninstall prof_name 1`  
+`dupmn uninstall prof_name 2`  
 
