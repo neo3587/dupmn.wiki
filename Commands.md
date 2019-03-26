@@ -81,5 +81,22 @@ Uninstalls a created dupe, all the dupes with a higher number assigned (if there
 `dupmn uninstall prof_name 2`  
 `dupmn uninstall prof_name all`
 
-## dupmn bootstrap <profile_name> <number> [number]
+## dupmn bootstrap <prof_name> <number> [number]
+
+Makes a copy of the blockchain from one node to a dupe, so the dupe gets instantly synced (also it's useful if the selected dupe is in the wrong chain, so it gets the right chain). Both nodes will be temporary stopped during the copy process and reactivated when the process is done.
+
+**Parameters:**
+- `<prof_name>` : Name of the profile used for the bootstrap.
+- `<number>` : Number of the dupe that will receive a copy of the blockchain.
+- `[number]` : Optional. Number of the dupe that will be used to make a copy, if no number is given it will try to use the main node (if the profile has a `COIN_SERVICE` parameter or if it is already stopped), if it can't be used, then itwill use the first available dupe.
+
+**Usage examples:**  
+`dupmn bootstrap prof_name 1`  
+`dupmn bootstrap prof_name 2 1`
+
+## dupmn iplist
+
+Shows the IPv4 and IPv6 addresses of the VPS.
+
+## dupmn rpcchange <prof_name> <number> [port]
 
