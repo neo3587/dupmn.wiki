@@ -100,3 +100,18 @@ Shows the IPv4 and IPv6 addresses of the VPS.
 
 ## dupmn rpcchange <prof_name> <number> [port]
 
+Changes the rpc port of a dupe, this is only in case that by chance it causes a conflict with another application/node that uses the same port.  
+*Note: The rpc port is the one used to send commands to the wallet, not the one used to get communicated with the network.*  
+*Note 2: only the ports within the range between 1024 and 49451 will be used, ports from 0 to 1023 are reserved and from 49452 to 65535 are [ephemeral](https://en.wikipedia.org/wiki/Ephemeral_port).* 
+
+**Parameters:**
+- `<prof_name>` : Name of the profile used for the rpc port change.
+- `<number>` : Number of the dupe that will have the port changed.
+- `[port]` : Optional. Number of the port that the dupe will be use, if no port is provided, it will look for an available port.
+
+**Usage example:**  
+`dupmn rpcchange prof_name 1`  
+`dupmn rpcchange prof_name 1 12333`
+
+## dupmn systemctlall <prof_name> <command>
+
