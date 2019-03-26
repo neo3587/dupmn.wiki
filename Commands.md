@@ -1,10 +1,14 @@
 **(Work in progress)**
 
-On most of the explanations, `mycoin` will just be a substitute for the name of any coin and `prof_name` a substitute of any profile name, `<parameter>` will mean required and `[parameter]` will mean optional.
+On most of the explanations, `prof_name` will be a substitute of any profile name, `<parameter>` will mean required and `[parameter]` will mean optional.
 
-## dupmn profadd <profile_file> [profile_name]
+## dupmn profadd <prof_file> [prof_name]
 
-Creates a new profile based on the specifications of the `profile_file`, check [Profile Creation](https://github.com/neo3587/dupmn#-profile-creation) for more info. If no `profile_name` is given, then it will use the `COIN_NAME` paramter of the `profile_file` as profile name.  
+Creates a new profile based on the specifications of the `<prof_file>`.
+
+**Parameters:**
+- `<prof_file>` : Name of the file that contains the profile data, check [Profile Creation](https://github.com/neo3587/dupmn#-profile-creation) to see the required and optional parameters of the profile file.
+- `[prof_name]` : Optional. Name that the new profile will have, if no name is given, it will use the `COIN_NAME` parameter of the profile file.
 
 **Usage examples:**  
 (supposing that we have a profile file called `AmazingCoin.dmn` and `COIN_NAME` is `AmazingCoin`)  
@@ -15,17 +19,23 @@ Creates a new profile based on the specifications of the `profile_file`, check [
 
 Deletes an already installed profile with `dupmn profadd`, note that it will delete absolutely everything releated with the profile, included any installed dupe (if there's any installed, it will prompt a message asking if you're sure of deleting the profile).
 
+**Parameters:**
+- `<prof_name>` : Name of the profile that will be deleted.
+
 **Usage examples:**  
 `dupmn profdel prof_name`  
 
 ## dupmn install <prof_name> [params]
 
-Creates a new dupe based on the parameters of the profile, it will show some detailed info of the dupe after the installation is done (IP, port, rpc port, masternode private key, systemctl commands, etc).  
-Optionally you can put any of these extra parameter (or even all them) when using this command:  
-`-ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
-`-rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
-`-privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
-`-bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see bootstrap command).  
+Creates a new dupe based on the parameters of the profile, it will show some detailed info of the dupe after the installation is done (IP, port, rpc port, masternode private key, systemctl commands, etc). Created dupes will have a number assigned, using this command again will create another dupe with a higher number assigned.
+
+**Parameters:**
+- `<prof_name>` : Name of the profile that will be used to create a new dupe.
+- `[params]` : Optional. You can put any of the next parameters (or even some or them all):
+    - `-ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
+    - `-rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
+    - `-privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
+    - `-bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](https://github.com/neo3587/dupmn/wiki/Commands/_edit#dupmn-bootstrap-profile_name--number) command).  
 
 **Usage examples:**  
 ```
@@ -38,7 +48,16 @@ dupmn install prof_name -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqm
 
 ## dupmn reinstall <prof_name> <number> [params]
 
-Reinstalls a created dupe, works at the same way as [dupmn install](https://github.com/neo3587/dupmn/wiki/Commands/_edit#dupmn-install-prof_name-params) (including the optional parameters), the `<number>` parameter refers to the dupe number to reinstall, a number of a unexisting dupe will just cancel the reinstallation, the masternode private key won't change unless the `-privkey=PRIVATE_KEY` parameter is used.  
+Reinstalls a created dupe, works at the same way as [`dupmn install`](https://github.com/neo3587/dupmn/wiki/Commands/_edit#dupmn-install-prof_name-params), the masternode private key won't change unless the optional parameter `-privkey=PRIVATE_KEY` is used.  
+
+**Parameters:**
+- `<prof_name>` : Name of the profile that will be used to reinstall the dupe.
+- `<number>` : Number of the dupe to reinstall.
+- `[params]` : Optional. You can put any of the next parameters (or even some or them all):
+    - `-ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
+    - `-rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
+    - `-privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
+    - `-bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](https://github.com/neo3587/dupmn/wiki/Commands/_edit#dupmn-bootstrap-profile_name--number) command). 
 
 **Usage examples:**  
 ```
@@ -51,9 +70,16 @@ dupmn install prof_name 2 -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbU
 
 ## dupmn uninstall <prof_name> <number>
 
-Uninstalls a created dupe, the `<number>` parameter refers to the dupe number to reinstall, a number of a unexisting dupe will just cancel the uninstall, all the dupes with a higher number (if there are any) will be pushed to fit the hole made by the uninstallation (uninstalling the dupe 1, will make the dupe 2 to become the 1, the 3 to become the 2, the 4 to become the 3, etc). Optionally you can put `all` instead of a number to uninstall all the dupes.
+Uninstalls a created dupe, all the dupes with a higher number assigned (if there are any) will be pushed to fit the hole made by the uninstallation (uninstalling the dupe 1, will make the dupe 2 to become the 1, the 3 to become the 2, the 4 to become the 3, etc).
+
+**Parameters:**
+- `<prof_name>` : Name of the profile used to uninstall the dupe.
+- `<number>` : Number of the dupe that will be uninstalled. Optionally you can put `all` instead of a number to uninstall all the dupes of the profile.
 
 **Usage examples:**  
 `dupmn uninstall prof_name 1`  
 `dupmn uninstall prof_name 2`  
+`dupmn uninstall prof_name all`
+
+## dupmn bootstrap <profile_name> <number> [number]
 
