@@ -56,3 +56,7 @@ That means that somehow you ended with 2 or more dupes using the same RPC port, 
 # <a name = "tips-and-tricks"></a> Tips and Tricks
 
 Every dupe makes a copy af the main node and then modifies some specific parameters, so if the main node .conf file has some addnodes, then they'll be copied to every new installed dupe.
+
+
+
+TODO: Split basics, create systemctl services explanation, extended troubleshooting (explain to the newbs why the hell I just can't have a profile for every existing coins).
