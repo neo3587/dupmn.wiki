@@ -1,5 +1,3 @@
-**(Work in progress)**
-
 On most of the explanations, `prof_name` will be a substitute of any profile name, `<parameter>` will mean required and `[parameter]` will mean optional.
 
 ## dupmn profadd <prof_file> [prof_name]
