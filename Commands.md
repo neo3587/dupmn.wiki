@@ -109,9 +109,49 @@ Changes the rpc port of a dupe, this is only in case that by chance it causes a 
 - `<number>` : Number of the dupe that will have the port changed.
 - `[port]` : Optional. Number of the port that the dupe will be use, if no port is provided, it will look for an available port.
 
-**Usage example:**  
+**Usage examples:**  
 `dupmn rpcchange prof_name 1`  
 `dupmn rpcchange prof_name 1 12333`
 
 ## dupmn systemctlall <prof_name> <command>
 
+Applies a systemctl command to all the dupes services, if the profile has the `COIN_SERVICE` parameter, it will be applied to the main node too.
+
+**Parameters:**
+- `<prof_name>` : Name of the profile used to apply a command.
+- `<command>` : The command that will be applied.
+
+**Usage examples:**  
+`dupmn systemctlall prof_name start`  
+`dupmn systemctlall prof_name stop`  
+`dupmn systemctlall prof_name restart`
+
+## dupmn list [prof_name]
+
+Shows the count of created dupes of each added profile. 
+
+**Parameters:**
+- `[prof_name]` : Optional. If a profile name is provided, it will show a extended info list (MN is online, MN status, IP:PORT, rpc port and privkey) of every MN that uses this profile.
+
+**Usage example:**  
+`dupmn list`  
+`dupmn list prof_name`
+
+## dupmn swapfile <size_in_mbytes>
+
+Creates a swapfile (virtual memory file in the hard disk) to avoid Out-Of-Memory errors if there's not enough RAM to handle all the hosted dupes.
+
+**Parameters:**
+- `<size_in_mbytes>` : Size in MB that the swapfile will have (if the value is 0, the swapfile will be deleted).
+
+**Usage example:**  
+`dupmn swapfile 512` : 512MB swapfile  
+`dupmn swapfile 1024` : 1GB swapfile
+
+## dupmn help
+
+Shows all the available commands.
+
+## dupmn update
+
+Checks if there's a available update of the dupmn script and updates it if it's the case.
