@@ -89,8 +89,11 @@ Makes a copy of the blockchain from one node to a dupe, so the dupe gets instant
 - `[number]` : Optional. Number of the dupe that will be used to make a copy, if no number is given it will try to use the main node (if the profile has a `COIN_SERVICE` parameter or if it is already stopped), if it can't be used, then it will use the first available dupe.
 
 **Usage examples:**  
-`dupmn bootstrap prof_name 1`  
-`dupmn bootstrap prof_name 2 1`
+`dupmn bootstrap prof_name 1` : copy main node chain to dupe 1
+`dupmn bootstrap prof_name 2 1` : copy dupe 1 chain to dupe 2
+`dupmn bootstrap prof_name 0 1` : copy dupe 1 chain to main node
+`dupmn bootstrap prof_name all` : copy main node chain to all the dupes 
+`dupmn bootstrap prof_name all 2` : copy dupe 2 chain to main node and the other dupes
 
 ## <a name ="iplist"></a> dupmn iplist
 
