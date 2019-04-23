@@ -66,27 +66,27 @@ dupmn install prof_name 1 -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnA
 dupmn install prof_name 2 -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
-## dupmn uninstall <prof_name> <number>
+## dupmn uninstall <prof_name> <number|all>
 
 Uninstalls a created dupe, all the dupes with a higher number assigned (if there are any) will be pushed to fit the hole made by the uninstallation (uninstalling the dupe 1, will make the dupe 2 to become the 1, the 3 to become the 2, the 4 to become the 3, etc).
 
 **Parameters:**
 - `<prof_name>` : Name of the profile used to uninstall the dupe.
-- `<number>` : Number of the dupe that will be uninstalled. Optionally you can put `all` instead of a number to uninstall all the dupes of the profile.
+- `<number|all>` : Number of the dupe that will be uninstalled. Optionally you can put `all` instead of a number to uninstall all the dupes of the profile.
 
 **Usage examples:**  
 `dupmn uninstall prof_name 1`  
 `dupmn uninstall prof_name 2`  
 `dupmn uninstall prof_name all`
 
-## dupmn bootstrap <prof_name> <number> [number]
+## dupmn bootstrap <prof_name> <number|all> [number]
 
-Makes a copy of the blockchain from one node to a dupe, so the dupe gets instantly synced (also it's useful if the selected dupe is in the wrong chain, so it gets the right chain). Both nodes will be temporary stopped during the copy process and reactivated when the process is done.
+Makes a copy of the blockchain from one node to a dupe, so the dupe gets instantly synced (also it's useful if the selected dupe is in the wrong chain, so it gets the right chain). Both nodes will be temporary stopped during the copy process and reactivated (unless they were already stopped) when the process is done. Optionally you can use `all` instead to apply the command to all the other nodes.
 
 **Parameters:**
 - `<prof_name>` : Name of the profile used for the bootstrap.
-- `<number>` : Number of the dupe that will receive a copy of the blockchain.
-- `[number]` : Optional. Number of the dupe that will be used to make a copy, if no number is given it will try to use the main node (if the profile has a `COIN_SERVICE` parameter or if it is already stopped), if it can't be used, then itwill use the first available dupe.
+- `<number|all>` : Number of the dupe that will receive a copy of the blockchain or all the nodes (in exception of the node used for the copy).
+- `[number]` : Optional. Number of the dupe that will be used to make a copy, if no number is given it will try to use the main node (if the profile has a `COIN_SERVICE` parameter or if it is already stopped), if it can't be used, then it will use the first available dupe.
 
 **Usage examples:**  
 `dupmn bootstrap prof_name 1`  
