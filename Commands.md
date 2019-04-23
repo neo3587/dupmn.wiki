@@ -1,6 +1,6 @@
 On most of the explanations, `prof_name` will be a substitute of any profile name, `<parameter>` will mean required and `[parameter]` will mean optional.
 
-## dupmn profadd <prof_file> [prof_name]
+## <a name ="profadd"></a> dupmn profadd <prof_file> [prof_name]
 
 Creates a new profile based on the specifications of the `<prof_file>`.
 
@@ -13,7 +13,7 @@ Creates a new profile based on the specifications of the `<prof_file>`.
 `dupmn profadd AmazingCoin.dmn` : now the new profile name will be `AmazingCoin`  
 `dupmn profadd AmazingCoin.dmn amazing` : now the new profile name will be `amazing`  
 
-## dupmn profdel <prof_name>
+## <a name ="profdel"></a> dupmn profdel <prof_name>
 
 Deletes an already installed profile with `dupmn profadd`, note that it will delete absolutely everything releated with the profile, included any installed dupe (if there's any installed, it will prompt a message asking if you're sure of deleting the profile).
 
@@ -23,7 +23,7 @@ Deletes an already installed profile with `dupmn profadd`, note that it will del
 **Usage examples:**  
 `dupmn profdel prof_name`  
 
-## dupmn install <prof_name> [params]
+## <a name ="install"></a> dupmn install <prof_name> [params]
 
 Creates a new dupe based on the parameters of the profile, it will show some detailed info of the dupe after the installation is done (IP, port, rpc port, masternode private key, systemctl commands, etc). Created dupes will have a number assigned, using this command again will create another dupe with a higher number assigned.
 
@@ -33,7 +33,7 @@ Creates a new dupe based on the parameters of the profile, it will show some det
     - `-ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
     - `-rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
     - `-privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
-    - `-bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](https://github.com/neo3587/dupmn/wiki/Commands/_edit#dupmn-bootstrap-profile_name--number) command).  
+    - `-bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](#bootstrap) command).  
 
 **Usage examples:**  
 ```
@@ -44,9 +44,9 @@ dupmn install prof_name -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnAhN
 dupmn install prof_name -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
-## dupmn reinstall <prof_name> <number> [params]
+## <a name ="reinstall"></a> dupmn reinstall <prof_name> <number> [params]
 
-Reinstalls a created dupe, works at the same way as [`dupmn install`](https://github.com/neo3587/dupmn/wiki/Commands/_edit#dupmn-install-prof_name-params), the masternode private key won't change unless the optional parameter `-privkey=PRIVATE_KEY` is used.  
+Reinstalls a created dupe, works at the same way as [`dupmn install`](#install), the masternode private key won't change unless the optional parameter `-privkey=PRIVATE_KEY` is used.  
 
 **Parameters:**
 - `<prof_name>` : Name of the profile that will be used to reinstall the dupe.
@@ -55,7 +55,7 @@ Reinstalls a created dupe, works at the same way as [`dupmn install`](https://gi
     - `-ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
     - `-rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
     - `-privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
-    - `-bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](https://github.com/neo3587/dupmn/wiki/Commands/_edit#dupmn-bootstrap-profile_name--number) command). 
+    - `-bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](#bootstrap) command). 
 
 **Usage examples:**  
 ```
@@ -66,7 +66,7 @@ dupmn install prof_name 1 -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnA
 dupmn install prof_name 2 -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
-## dupmn uninstall <prof_name> <number|all>
+## <a name ="uninstall"></a> dupmn uninstall <prof_name> <number|all>
 
 Uninstalls a created dupe, all the dupes with a higher number assigned (if there are any) will be pushed to fit the hole made by the uninstallation (uninstalling the dupe 1, will make the dupe 2 to become the 1, the 3 to become the 2, the 4 to become the 3, etc).
 
@@ -79,7 +79,7 @@ Uninstalls a created dupe, all the dupes with a higher number assigned (if there
 `dupmn uninstall prof_name 2`  
 `dupmn uninstall prof_name all`
 
-## dupmn bootstrap <prof_name> <number|all> [number]
+## <a name ="bootstrap"></a> dupmn bootstrap <prof_name> <number|all> [number]
 
 Makes a copy of the blockchain from one node to a dupe, so the dupe gets instantly synced (also it's useful if the selected dupe is in the wrong chain, so it gets the right chain). Both nodes will be temporary stopped during the copy process and reactivated (unless they were already stopped) when the process is done. Optionally you can use `all` instead to apply the command to all the other nodes.
 
@@ -92,11 +92,11 @@ Makes a copy of the blockchain from one node to a dupe, so the dupe gets instant
 `dupmn bootstrap prof_name 1`  
 `dupmn bootstrap prof_name 2 1`
 
-## dupmn iplist
+## <a name ="iplist"></a> dupmn iplist
 
 Shows the IPv4 and IPv6 addresses of the VPS.
 
-## dupmn rpcchange <prof_name> <number> [port]
+## <a name ="rpcchange"></a> dupmn rpcchange <prof_name> <number> [port]
 
 Changes the rpc port of a dupe, this is only in case that by chance it causes a conflict with another application/node that uses the same port.  
 *Note: The rpc port is the one used to send commands to the wallet, not the one used to get communicated with the network.*  
@@ -111,7 +111,7 @@ Changes the rpc port of a dupe, this is only in case that by chance it causes a 
 `dupmn rpcchange prof_name 1`  
 `dupmn rpcchange prof_name 1 12333`
 
-## dupmn systemctlall <prof_name> <command>
+## <a name ="systemctlall"></a> dupmn systemctlall <prof_name> <command>
 
 Applies a systemctl command to all the dupes services, if the profile has the `COIN_SERVICE` parameter, it will be applied to the main node too.
 
@@ -124,7 +124,7 @@ Applies a systemctl command to all the dupes services, if the profile has the `C
 `dupmn systemctlall prof_name stop`  
 `dupmn systemctlall prof_name restart`
 
-## dupmn list [prof_name]
+## <a name ="list"></a> dupmn list [prof_name]
 
 Shows the count of created dupes of each added profile. 
 
@@ -135,7 +135,7 @@ Shows the count of created dupes of each added profile.
 `dupmn list`  
 `dupmn list prof_name`
 
-## dupmn swapfile <size_in_mbytes>
+## <a name ="swapfile"></a> dupmn swapfile <size_in_mbytes>
 
 Creates a swapfile (virtual memory file in the hard disk) to avoid Out-Of-Memory errors if there's not enough RAM to handle all the hosted dupes.
 
@@ -146,10 +146,10 @@ Creates a swapfile (virtual memory file in the hard disk) to avoid Out-Of-Memory
 `dupmn swapfile 512` : 512MB swapfile  
 `dupmn swapfile 1024` : 1GB swapfile
 
-## dupmn help
+## <a name ="help"></a> dupmn help
 
 Shows all the available commands.
 
-## dupmn update
+## <a name ="update"></a> dupmn update
 
 Checks if there's a available update of the dupmn script and updates it if it's the case.
