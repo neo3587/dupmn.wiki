@@ -1,8 +1,24 @@
 On most of the explanations, `prof_name` will be a substitute of any profile name, `<parameter>` will mean required and `[parameter]` will mean optional.
 
+### Commands list
+- [`dupmn profadd <prof_file> [prof_name]`](#profadd)
+- [`dupmn profdel <prof_name>`](#profdel)
+- [`dupmn install <prof_name> [params...]`](#install)
+- [`dupmn reinstall <prof_name> <number> [params...]`](#reinstall)
+- [`dupmn uninstall <prof_name> <number|all>`](#uninstall)
+- [`dupmn bootstrap <prof_name> <number|all> [number]`](#bootstrap)
+- [`dupmn iplist`](#iplist)
+- [`dupmn rpcchange <prof_name> <number> [port]`](#rpcchange)
+- [`dupmn systemctlall <prof_name> <command>`](#systemctlall)
+- [`dupmn list [prof_name]`](#list)
+- [`dupmn swapfile <size_in_mbytes>`](#swapfile)
+- [`dupmn help`](#help)
+- [`dupmn update`](#update)
+
 ## <a name ="profadd"></a> dupmn profadd <prof_file> [prof_name]
 
 Creates a new profile based on the specifications of the `<prof_file>`.
+If the <prof_file> doesn't have a `COIN_SERVICE` parameter, it will ask to create a service with the `COIN_NAME` for the main node (optional but recommended).
 
 **Parameters:**
 - `<prof_file>` : Name of the file that contains the profile data, check [Profile Creation](https://github.com/neo3587/dupmn#-profile-creation) to see the required and optional parameters of the profile file.
@@ -23,13 +39,13 @@ Deletes an already installed profile with `dupmn profadd`, note that it will del
 **Usage examples:**  
 `dupmn profdel prof_name`  
 
-## <a name ="install"></a> dupmn install <prof_name> [params]
+## <a name ="install"></a> dupmn install <prof_name> [params...]
 
 Creates a new dupe based on the parameters of the profile, it will show some detailed info of the dupe after the installation is done (IP, port, rpc port, masternode private key, systemctl commands, etc). Created dupes will have a number assigned, using this command again will create another dupe with a higher number assigned.
 
 **Parameters:**
 - `<prof_name>` : Name of the profile that will be used to create a new dupe.
-- `[params]` : Optional. You can put any of the next parameters (or even some or them all):
+- `[params...]` : Optional. You can put any of the next parameters (or even some or them all):
     - `-ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
     - `-rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
     - `-privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
@@ -44,14 +60,14 @@ dupmn install prof_name -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnAhN
 dupmn install prof_name -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
-## <a name ="reinstall"></a> dupmn reinstall <prof_name> <number> [params]
+## <a name ="reinstall"></a> dupmn reinstall <prof_name> <number> [params...]
 
 Reinstalls a created dupe, works at the same way as [`dupmn install`](#install), the masternode private key won't change unless the optional parameter `-privkey=PRIVATE_KEY` is used.  
 
 **Parameters:**
 - `<prof_name>` : Name of the profile that will be used to reinstall the dupe.
 - `<number>` : Number of the dupe to reinstall.
-- `[params]` : Optional. You can put any of the next parameters (or even some or them all):
+- `[params...]` : Optional. You can put any of the next parameters (or even some or them all):
     - `-ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
     - `-rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
     - `-privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
@@ -59,11 +75,11 @@ Reinstalls a created dupe, works at the same way as [`dupmn install`](#install),
 
 **Usage examples:**  
 ```
-dupmn install prof_name 1
-dupmn install prof_name 2 -bootstrap
-dupmn install prof_name 3 -ip=123.234.245.189
-dupmn install prof_name 1 -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ
-dupmn install prof_name 2 -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
+dupmn reinstall prof_name 1
+dupmn reinstall prof_name 2 -bootstrap
+dupmn reinstall prof_name 3 -ip=123.234.245.189
+dupmn reinstall prof_name 1 -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ
+dupmn reinstall prof_name 2 -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
 ## <a name ="uninstall"></a> dupmn uninstall <prof_name> <number|all>
