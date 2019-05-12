@@ -12,6 +12,7 @@ On most of the explanations, `prof_name` will be a substitute of any profile nam
 - [`dupmn systemctlall <prof_name> <command>`](#systemctlall)
 - [`dupmn list [prof_name]`](#list)
 - [`dupmn swapfile <size_in_mbytes>`](#swapfile)
+- [`dupmn checkmem`](#checkmem)
 - [`dupmn help`](#help)
 - [`dupmn update`](#update)
 
@@ -164,6 +165,10 @@ Creates a swapfile (virtual memory file in the hard disk) to avoid Out-Of-Memory
 **Usage example:**  
 `dupmn swapfile 512` : 512MB swapfile  
 `dupmn swapfile 1024` : 1GB swapfile
+
+## <a name ="checkmem"></a> dupmn checkmem
+
+Shows the RAM usage (in %) of each node group.
 
 ## <a name ="help"></a> dupmn help
 
