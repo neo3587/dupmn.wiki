@@ -54,7 +54,7 @@ The dupmn script will generate the following folders and files (modifying them c
 # <a name = "troubleshooting"></a> Troubleshooting
 
 ### Why some of my dupes are not syncing ?
-That's a pretty common issue with every existing masternode, you just need to add nodes, you just need to type `mycoin-cli-N addnode IP onetry`, the IPs are usually obtained from the coin explorer or just asking for addnodes in the coin discord, it's recommended to add a few nodes, another option is to use the extra parameter `copy` on install.
+That's a pretty common issue with every existing masternode, you just need to add nodes, you just need to type `mycoin-cli-N addnode IP onetry`, the IPs are usually obtained from the coin explorer or just asking for addnodes in the coin discord, it's recommended to add a few nodes, another option is to use the extra parameter `-bootstrap` on install.
 
 ### Why some of my dupes shows the same output when using `mycoin-cli-all masternode status` ?
 That means that somehow you ended with 2 or more dupes using the same RPC port, so you're using the `masternode status` command to the same dupe, you can fix it by looking which nodes have the same RPC port with `dupmn list prof_name` and then using `dupmn rpcchange prof_name N` where `N` is a dupe that has the same rpc port than another dupe, repeat it until every dupe has a different RPC port.
