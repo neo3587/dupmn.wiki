@@ -13,15 +13,25 @@ Note that this will combine the typical command console outputs with the json ou
 dupmn command 3>&1 &> /dev/null
 ```
 
-### Generic json error outputs
+## JSON structure
+
+### Generic error structure
+
+All the errors comes with at least with a `errcode` property with a unique number for each type of error and a `error` property that contains the error message.
+The following error codes are shared with almost all the commands, the specific errors for each command are described in their own sections and may contain extra properties.
 
 #### General
 
-`{ "errcode": 10 }`  
-`{ "errcode": 11 }`  
-`{ "errcode": 12 }`  
+These errors can appear on any command
+
+`{ "errcode": 1 }`  
+`{ "errcode": 2 }`  
+`{ "errcode": 3 }`  
 
 #### Loading a profile 
+
+These errors can appear on commands that requires a profile name
+
 `{ "errcode": 1 }`  
 `{ "errcode": 2 }`  
 `{ "errcode": 3 }`  
@@ -30,10 +40,14 @@ dupmn command 3>&1 &> /dev/null
 
 #### Selecting a dupe
 
+These errors can appear on commands that requires a number to select a dupe number
+
 `{ "errcode": 6 }`  
 `{ "errcode": 7 }`  
 `{ "errcode": 8 }`  
 
 #### Using a ip
+
+These errors can appear on commands that requires a IP
 
 `{ "errcode": 9 }`  
