@@ -11,3 +11,28 @@
   "errcode": 0
 }
 ```
+
+### Generic json error outputs
+
+#### Loading a profile 
+`{ "errcode": 1 }`  
+`{ "errcode": 2 }`  
+`{ "errcode": 3 }`  
+`{ "errcode": 4 }`  
+`{ "errcode": 5 }`  
+
+#### Selecting a dupe
+
+`{ "errcode": 6 }`  
+`{ "errcode": 7 }`  
+`{ "errcode": 8 }`  
+
+#### Using a ip
+
+`{ "errcode": 9 }`  
+
+#### General
+
+`{ "errcode": 10 }`  
+`{ "errcode": 11 }`  
+`{ "errcode": 12 }`  
