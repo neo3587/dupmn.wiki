@@ -2,7 +2,7 @@
 
 The dupmn script can optionally print a json with the command results, it just requires to redirect the third file descriptor like this:
 ```
-dupmn command 3 > output_file.json
+dupmn command 3> output_file.json
 ```
 Now the json output will be inside the `output_file.json`. If you want to print it to the console screen use this:
 ```
@@ -14,6 +14,12 @@ dupmn command 3>&1 &> /dev/null
 ```
 
 ### Generic json error outputs
+
+#### General
+
+`{ "errcode": 10 }`  
+`{ "errcode": 11 }`  
+`{ "errcode": 12 }`  
 
 #### Loading a profile 
 `{ "errcode": 1 }`  
@@ -31,9 +37,3 @@ dupmn command 3>&1 &> /dev/null
 #### Using a ip
 
 `{ "errcode": 9 }`  
-
-#### General
-
-`{ "errcode": 10 }`  
-`{ "errcode": 11 }`  
-`{ "errcode": 12 }`  
