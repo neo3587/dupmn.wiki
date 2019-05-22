@@ -13,41 +13,41 @@ Note that this will combine the typical command console outputs with the json ou
 dupmn command 3>&1 &> /dev/null
 ```
 
-## JSON structure
-
-### Generic error structure
+## Generic JSON error structure
 
 All the errors comes with at least with a `errcode` property with a unique number for each type of error and a `error` property that contains the error message.
 The following error codes are shared with almost all the commands, the specific errors for each command are described in their own sections and may contain extra properties.
 
 #### General
 
-These errors can appear on any command
+These errors can appear on any command:
 
-`{ "errcode": 1 }`  
-`{ "errcode": 2 }`  
-`{ "errcode": 3 }`  
+`{ "errcode": 1 }` : No command inserted.  
+`{ "errcode": 2 }` : Unknown command inserted.  
+`{ "errcode": 3 }` : Not enough parameters passed to the command (*).  
 
 #### Loading a profile 
 
-These errors can appear on commands that requires a profile name
+These errors can appear on commands that requires a profile name:
 
-`{ "errcode": 1 }`  
-`{ "errcode": 2 }`  
-`{ "errcode": 3 }`  
-`{ "errcode": 4 }`  
-`{ "errcode": 5 }`  
+`{ "errcode": 4 }` : Profile hasn't been added.  
+`{ "errcode": 5 }` : Profile conf has been modified with a wrong parameter.  
+`{ "errcode": 6 }` : dupmn.conf has been modified with a wrong parameter.  
+`{ "errcode": 7 }` : coin daemon binaries can't be found (*).  
+`{ "errcode": 8 }` : coin cli binaries can't be found (*).  
 
 #### Selecting a dupe
 
-These errors can appear on commands that requires a number to select a dupe number
+These errors can appear on commands that requires a number to select a dupe number:
 
-`{ "errcode": 6 }`  
-`{ "errcode": 7 }`  
-`{ "errcode": 8 }`  
+`{ "errcode": 9 }`  : Provided parameter is not a number.  
+`{ "errcode": 10 }` : Reference to the main node not allowed (*).  
+`{ "errcode": 11 }` : Provided dupe number doesn't exists.  
 
 #### Using a ip
 
-These errors can appear on commands that requires a IP
+These errors can appear on commands that requires a IP:
 
-`{ "errcode": 9 }`  
+`{ "errcode": 12 }` : Provided parameter has not a IPv4 or IPv6 structure.  
+
+*(\*) : Some commands won't trigger this error.*
