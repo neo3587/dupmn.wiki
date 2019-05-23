@@ -8,6 +8,8 @@ On most of the explanations, `prof_name` will be a substitute of any profile nam
 - [`dupmn uninstall <prof_name> <number|all>`](#uninstall)
 - [`dupmn bootstrap <prof_name> <number|all> [number]`](#bootstrap)
 - [`dupmn iplist`](#iplist)
+- [`dupmn ipadd <ip> <netmask> <interface>`](#ipadd)
+- [`dupmn ipdel <ip> <netmask> <interface>`](#ipdel)
 - [`dupmn rpcchange <prof_name> <number> [port]`](#rpcchange)
 - [`dupmn systemctlall <prof_name> <command>`](#systemctlall)
 - [`dupmn list [prof_name]`](#list)
@@ -114,7 +116,37 @@ Makes a copy of the blockchain from one node to a dupe, so the dupe gets instant
 
 ## <a name ="iplist"></a> dupmn iplist
 
-Shows the IPv4 and IPv6 addresses of the VPS.
+Shows the IPv4 and IPv6 addresses of the VPS, their netmask and the interface where they belong.
+
+## <a name="ipadd"></a> dupmn ipadd <ip> <netmask> <interface>
+
+Adds a new IP with the given parameters, note that you may be limited by the VPS provider, your interfaces can be seen with [`dupmn iplist`](#iplist).  
+*Note: currently only supports IPv6.*
+
+**Parameters:**
+- `<ip>` : An IPv4 or IPv6.
+- `<netmask>` : The netmask, represented as a number (from 0 to 32 for IPv4 or 0 to 128 for IPv6) or as a IP-like if adding a IPv4 (ex: 255.255.255.0).
+- `<interface>` : Interface name (usually `eth0` or `ens3`).
+
+**Usage Examples**  
+`dupmn ipadd 194.58.1.76 24 eth0`  
+`dupmn ipadd 194.58.1.76 255.255.255.0 ens3`  
+`dupmn ipadd 2001:db8:fe80::1 64 eth0`  
+
+## <a name="ipdel"></a> dupmn ipdel <ip> <netmask> <interface>
+
+Deletes an IP with the given parameters, you can check your current IPs with [`dupmn iplist`](#iplist).  
+*Note: currently only supports IPv6.*
+
+**Parameters:**
+- `<ip>` : An IPv4 or IPv6.
+- `<netmask>` : The netmask, represented as a number (from 0 to 32 for IPv4 or 0 to 128 for IPv6) or as a IP-like if adding a IPv4 (ex: 255.255.255.0).
+- `<interface>` : Interface name (usually `eth0` or `ens3`).
+
+**Usage Examples**  
+`dupmn ipdel 194.58.1.76 24 eth0`  
+`dupmn ipdel 194.58.1.76 255.255.255.0 ens3`  
+`dupmn ipdel 2001:db8:fe80::1 64 eth0`  
 
 ## <a name ="rpcchange"></a> dupmn rpcchange <prof_name> <number> [port]
 
