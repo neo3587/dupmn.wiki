@@ -125,7 +125,7 @@ Adds a new IP with the given parameters, note that you may be limited by the VPS
 
 **Parameters:**
 - `<ip>` : An IPv4 or IPv6.
-- `<netmask>` : The netmask, represented as a number (from 0 to 32 for IPv4 or 0 to 128 for IPv6) or as a IP-like if adding a IPv4 (ex: 255.255.255.0).
+- `<netmask>` : The netmask, represented as a number (from 0 to 32 for IPv4 or 0 to 128 for IPv6) or as a IP-like (ex: 255.255.255.0).
 - `<interface>` : Interface name (usually `eth0` or `ens3`).
 
 **Usage Examples**  
@@ -140,7 +140,7 @@ Deletes an IP with the given parameters, you can check your current IPs with [`d
 
 **Parameters:**
 - `<ip>` : An IPv4 or IPv6.
-- `<netmask>` : The netmask, represented as a number (from 0 to 32 for IPv4 or 0 to 128 for IPv6) or as a IP-like if adding a IPv4 (ex: 255.255.255.0).
+- `<netmask>` : The netmask, represented as a number (from 0 to 32 for IPv4 or 0 to 128 for IPv6) or as a IP-like (ex: 255.255.255.0).
 - `<interface>` : Interface name (usually `eth0` or `ens3`).
 
 **Usage Examples**  
