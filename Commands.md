@@ -8,8 +8,8 @@ On most of the explanations, `prof_name` will be a substitute of any profile nam
 - [`dupmn uninstall <prof_name> <number|all>`](#uninstall)
 - [`dupmn bootstrap <prof_name> <number|all> [number]`](#bootstrap)
 - [`dupmn iplist`](#iplist)
-- [`dupmn ipadd <ip> <netmask> <interface>`](#ipadd)
-- [`dupmn ipdel <ip> <netmask> <interface>`](#ipdel)
+- [`dupmn ipadd <ip> <netmask> [interface]`](#ipadd)
+- [`dupmn ipdel <ip> <netmask> [interface]`](#ipdel)
 - [`dupmn rpcchange <prof_name> <number> [port]`](#rpcchange)
 - [`dupmn systemctlall <prof_name> <command>`](#systemctlall)
 - [`dupmn list [prof_name]`](#list)
@@ -18,7 +18,7 @@ On most of the explanations, `prof_name` will be a substitute of any profile nam
 - [`dupmn help`](#help)
 - [`dupmn update`](#update)
 
-## <a name ="profadd"></a> dupmn profadd <prof_file> [prof_name]
+## <a name ="profadd"></a> dupmn profadd \<prof_file\> [prof_name]
 
 Creates a new profile based on the specifications of the `<prof_file>`.
 If the <prof_file> doesn't have a `COIN_SERVICE` parameter, it will ask to create a service with the `COIN_NAME` for the main node (optional but recommended).
@@ -32,7 +32,7 @@ If the <prof_file> doesn't have a `COIN_SERVICE` parameter, it will ask to creat
 `dupmn profadd AmazingCoin.dmn` : now the new profile name will be `AmazingCoin`  
 `dupmn profadd AmazingCoin.dmn amazing` : now the new profile name will be `amazing`  
 
-## <a name ="profdel"></a> dupmn profdel <prof_name>
+## <a name ="profdel"></a> dupmn profdel \<prof_name\>
 
 Deletes an already installed profile with `dupmn profadd`, note that it will delete absolutely everything releated with the profile, included any installed dupe (if there's any installed, it will prompt a message asking if you're sure of deleting the profile).
 
@@ -42,7 +42,7 @@ Deletes an already installed profile with `dupmn profadd`, note that it will del
 **Usage examples:**  
 `dupmn profdel prof_name`  
 
-## <a name ="install"></a> dupmn install <prof_name> [params...]
+## <a name ="install"></a> dupmn install \<prof_name\> [params...]
 
 Creates a new dupe based on the parameters of the profile, it will show some detailed info of the dupe after the installation is done (IP, port, rpc port, masternode private key, systemctl commands, etc). Created dupes will have a number assigned, using this command again will create another dupe with a higher number assigned.
 
@@ -63,7 +63,7 @@ dupmn install prof_name -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnAhN
 dupmn install prof_name -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
-## <a name ="reinstall"></a> dupmn reinstall <prof_name> <number> [params...]
+## <a name ="reinstall"></a> dupmn reinstall \<prof_name\> \<number\> [params...]
 
 Reinstalls a created dupe, works at the same way as [`dupmn install`](#install), the masternode private key won't change unless the optional parameter `-privkey=PRIVATE_KEY` is used.  
 
@@ -85,7 +85,7 @@ dupmn reinstall prof_name 1 -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUY
 dupmn reinstall prof_name 2 -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
-## <a name ="uninstall"></a> dupmn uninstall <prof_name> <number|all>
+## <a name ="uninstall"></a> dupmn uninstall \<prof_name\> \<number|all\>
 
 Uninstalls a created dupe, all the dupes with a higher number assigned (if there are any) will be pushed to fit the hole made by the uninstallation (uninstalling the dupe 1, will make the dupe 2 to become the 1, the 3 to become the 2, the 4 to become the 3, etc).
 
@@ -98,7 +98,7 @@ Uninstalls a created dupe, all the dupes with a higher number assigned (if there
 `dupmn uninstall prof_name 2`  
 `dupmn uninstall prof_name all`
 
-## <a name ="bootstrap"></a> dupmn bootstrap <prof_name> <number|all> [number]
+## <a name ="bootstrap"></a> dupmn bootstrap \<prof_name\> \<number|all\> [number]
 
 Makes a copy of the blockchain from one node to a dupe, so the dupe gets instantly synced (also it's useful if the selected dupe is in the wrong chain, so it gets the right chain). Both nodes will be temporary stopped during the copy process and reactivated (unless they were already stopped) when the process is done. Optionally you can use `all` instead to apply the command to all the other nodes.
 
@@ -118,7 +118,7 @@ Makes a copy of the blockchain from one node to a dupe, so the dupe gets instant
 
 Shows the IPv4 and IPv6 addresses of the VPS, their netmask and the interface where they belong.
 
-## <a name="ipadd"></a> dupmn ipadd <ip> <netmask> <interface>
+## <a name ="ipadd"></a> dupmn ipadd \<ip\> \<netmask\> [interface]
 
 Adds a new IP with the given parameters, note that you may be limited by the VPS provider, your interfaces can be seen with [`dupmn iplist`](#iplist).  
 *Note: currently only supports IPv6.*
@@ -126,14 +126,14 @@ Adds a new IP with the given parameters, note that you may be limited by the VPS
 **Parameters:**
 - `<ip>` : An IPv4 or IPv6.
 - `<netmask>` : The netmask, represented as a number (from 0 to 32 for IPv4 or 0 to 128 for IPv6) or as a IP-like (ex: 255.255.255.0).
-- `<interface>` : Interface name (usually `eth0` or `ens3`).
+- `[interface]` : Interface name (usually `eth0` or `ens3`), not required if there's just one available interface.
 
 **Usage Examples**  
 `dupmn ipadd 194.58.1.76 24 eth0`  
 `dupmn ipadd 194.58.1.76 255.255.255.0 ens3`  
 `dupmn ipadd 2001:db8:fe80::1 64 eth0`  
 
-## <a name="ipdel"></a> dupmn ipdel <ip> <netmask> <interface>
+## <a name ="ipdel"></a> dupmn ipdel \<ip\> \<netmask\> [interface]
 
 Deletes an IP with the given parameters, you can check your current IPs with [`dupmn iplist`](#iplist).  
 *Note: currently only supports IPv6.*
@@ -141,14 +141,14 @@ Deletes an IP with the given parameters, you can check your current IPs with [`d
 **Parameters:**
 - `<ip>` : An IPv4 or IPv6.
 - `<netmask>` : The netmask, represented as a number (from 0 to 32 for IPv4 or 0 to 128 for IPv6) or as a IP-like (ex: 255.255.255.0).
-- `<interface>` : Interface name (usually `eth0` or `ens3`).
+- `[interface]` : Interface name (usually `eth0` or `ens3`), not required if there's just one available interface.
 
 **Usage Examples**  
 `dupmn ipdel 194.58.1.76 24 eth0`  
 `dupmn ipdel 194.58.1.76 255.255.255.0 ens3`  
 `dupmn ipdel 2001:db8:fe80::1 64 eth0`  
 
-## <a name ="rpcchange"></a> dupmn rpcchange <prof_name> <number> [port]
+## <a name ="rpcchange"></a> dupmn rpcchange \<prof_name\> \<number\> [port]
 
 Changes the rpc port of a dupe, this is only in case that by chance it causes a conflict with another application/node that uses the same port.  
 *Note: The rpc port is the one used to send commands to the wallet, not the one used to get communicated with the network.*  
@@ -163,7 +163,7 @@ Changes the rpc port of a dupe, this is only in case that by chance it causes a 
 `dupmn rpcchange prof_name 1`  
 `dupmn rpcchange prof_name 1 12333`
 
-## <a name ="systemctlall"></a> dupmn systemctlall <prof_name> <command>
+## <a name ="systemctlall"></a> dupmn systemctlall \<prof_name\> \<command\>
 
 Applies a systemctl command to all the dupes services, if the profile has the `COIN_SERVICE` parameter, it will be applied to the main node too.
 
@@ -187,7 +187,7 @@ Shows the count of created dupes of each added profile.
 `dupmn list`  
 `dupmn list prof_name`
 
-## <a name ="swapfile"></a> dupmn swapfile <size_in_mbytes>
+## <a name ="swapfile"></a> dupmn swapfile \<size_in_mbytes\>
 
 Creates a swapfile (virtual memory file in the hard disk) to avoid Out-Of-Memory errors if there's not enough RAM to handle all the hosted dupes.
 
