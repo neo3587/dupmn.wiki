@@ -59,5 +59,5 @@ reinstall => load_profile + ip
 uninstall => load_profile + dupe  
 bootstrap => load_profile + dupe  
 iplist => none  
-ipadd => ip + 17-23  
-ipdel => (ipadd)  
+ipadd => ip + 17-21 + 23  
+ipdel => ip + 17-20 + 22-23 
