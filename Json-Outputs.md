@@ -24,7 +24,7 @@ These errors can appear on any command:
 
 `{ "errcode": 1 }` : No command inserted.  
 `{ "errcode": 2 }` : Unknown command inserted.  
-`{ "errcode": 3 }` : Not enough parameters passed to the command (*).  
+`{ "errcode": 3 }` : Not enough parameters passed to the command (\*).  
 
 #### Loading a profile 
 
@@ -33,15 +33,15 @@ These errors can appear on commands that requires a profile name:
 `{ "errcode": 4 }` : Profile hasn't been added.  
 `{ "errcode": 5 }` : Profile conf has been modified with a wrong parameter.  
 `{ "errcode": 6 }` : dupmn.conf has been modified with a wrong parameter.  
-`{ "errcode": 7 }` : coin daemon binaries can't be found (*).  
-`{ "errcode": 8 }` : coin cli binaries can't be found (*).  
+`{ "errcode": 7 }` : coin daemon binaries can't be found (\*).  
+`{ "errcode": 8 }` : coin cli binaries can't be found (\*).  
 
 #### Selecting a dupe
 
 These errors can appear on commands that requires a number to select a dupe number:
 
 `{ "errcode": 9 }`  : Provided parameter is not a number.  
-`{ "errcode": 10 }` : Reference to the main node not allowed (*).  
+`{ "errcode": 10 }` : Reference to the main node not allowed (\*).  
 `{ "errcode": 11 }` : Provided dupe number doesn't exists.  
 
 #### Using a ip
@@ -51,3 +51,13 @@ These errors can appear on commands that requires a IP:
 `{ "errcode": 12 }` : Provided parameter has not a IPv4 or IPv6 structure.  
 
 *(\*) : Some commands won't trigger this error.*
+
+profadd => 13-16  
+profdel => load_profile  
+install => load_profile + ip  
+reinstall => load_profile + ip  
+uninstall => load_profile + dupe  
+bootstrap => load_profile + dupe  
+iplist => none  
+ipadd => ip + 17-23  
+ipdel => (ipadd)  
