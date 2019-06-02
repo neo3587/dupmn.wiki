@@ -54,10 +54,10 @@ These errors can appear on commands that requires a IP:
 
 profadd => 13-16  
 profdel => load_profile  
-install => load_profile + ip  
-reinstall => load_profile + ip  
+install => load_profile + ip + 17  
+reinstall => load_profile + ip + 17  
 uninstall => load_profile + dupe  
 bootstrap => load_profile + dupe  
 iplist => none  
-ipadd => ip + 17-21 + 23  
-ipdel => ip + 17-20 + 22-23 
+ipadd => ip + 18-22 + 24  
+ipdel => ip + 18-21 + 23-24 
