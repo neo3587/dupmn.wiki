@@ -33,7 +33,7 @@ The dupes shares the binaries (`mycoind` and `mycoin-cli`) with the main node, s
 Linux have a folder named `/etc/systemd/system` that allocates a special text files with a [ini format](https://en.wikipedia.org/wiki/INI_file), these files are used for the systemctl commands in order to run a binary file in background, start them on reboot or even restart it if gets closed (per example using `mycoin-cli stop` will just restart the MN, but using `systemctl stop mycoin.service` will actually stop the MN). The dupmn script always creates a systemd service for every dupe created and will show some basic systemctl commands when installing/reinstalling a dupe with the service file associated to that dupe.
 
 ### Some commands says that main MN service couldn't be found in the profile
-That either means that you didn't set the `COIN_SERVICE` optional parameter in the profile or that the main MN just doesn't have a service, check [this](#https://github.com/neo3587/dupmn/wiki/FAQs#whats-a-systemd-service-) for more info.
+That either means that you didn't set the `COIN_SERVICE` optional parameter in the profile or that the main MN just doesn't have a service, check **What's a systemd service ?** for more info.
 
 # <a name = "file-generation"></a> File generation
 
