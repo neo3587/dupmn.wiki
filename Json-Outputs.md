@@ -52,12 +52,27 @@ These errors can appear on commands that requires a IP:
 
 *(\*) : Some commands won't trigger this error.*
 
-profadd => 13-16  
-profdel => load_profile  
-install => load_profile + ip + 17  
-reinstall => load_profile + ip + 17  
-uninstall => load_profile + dupe  
-bootstrap => load_profile + dupe  
-iplist => none  
-ipadd => ip + 18-22 + 24  
-ipdel => ip + 18-21 + 23-24 
+## Command outputs
+
+### dupmn profadd <profile_file> [new_profile_name]
+
+```
+{
+  "message": "profile successfully added",
+  "retcode": 0
+}
+```
+
+`retcode` value has 4 possible values depending on the `COIN_SERVICE` parameter of the `<profile_file>`:  
+`"retcode": 0` : Everything ok.  
+`"retcode": 1` : There was a existing service with the coin name and has been set as `COIN_SERVICE`.  
+`"retcode": 2` : Tried to create a profile but the binaries (cli or daemon) couldn't be found.  
+`"retcode": 3` : Created and set a new service for the profile.  
+
+ #### Possible errors
+
+`{ "errcode": 13 }` : Provided `<profile_file>` doesn't exists.  
+`{ "errcode": 14 }` : Provided `<profile_file>` is missing required parameter.  
+`{ "errcode": 15 }` : Provided `<profile_file>` is missing a value of a required parameter.  
+`{ "errcode": 16 }` : Attempted to use a reserved name as profile name (meanwhile only `dupmn.conf` is reserved).  
+
