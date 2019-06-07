@@ -4,13 +4,13 @@ On most of the explanations, `prof_name` will be a substitute of any profile nam
 - [`dupmn profadd <prof_file> [prof_name]`](#profadd)
 - [`dupmn profdel <prof_name>`](#profdel)
 - [`dupmn install <prof_name> [params...]`](#install)
-- [`dupmn reinstall <prof_name> <number> [params...]`](#reinstall)
-- [`dupmn uninstall <prof_name> <number|all>`](#uninstall)
-- [`dupmn bootstrap <prof_name> <number|all> [number]`](#bootstrap)
+- [`dupmn reinstall <prof_name> <node> [params...]`](#reinstall)
+- [`dupmn uninstall <prof_name> <node|all>`](#uninstall)
+- [`dupmn bootstrap <prof_name> <node_1> <node_2>`](#bootstrap)
 - [`dupmn iplist`](#iplist)
 - [`dupmn ipadd <ip> <netmask> [interface]`](#ipadd)
 - [`dupmn ipdel <ip> <netmask> [interface]`](#ipdel)
-- [`dupmn rpcchange <prof_name> <number> [port]`](#rpcchange)
+- [`dupmn rpcchange <prof_name> <node> [port]`](#rpcchange)
 - [`dupmn systemctlall <prof_name> <command>`](#systemctlall)
 - [`dupmn list [prof_name]`](#list)
 - [`dupmn swapfile <size_in_mbytes>`](#swapfile)
@@ -63,13 +63,13 @@ dupmn install prof_name -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUYnAhN
 dupmn install prof_name -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
-## <a name ="reinstall"></a> dupmn reinstall \<prof_name\> \<number\> [params...]
+## <a name ="reinstall"></a> dupmn reinstall \<prof_name\> \<node\> [params...]
 
 Reinstalls a created dupe, works at the same way as [`dupmn install`](#install), the masternode private key won't change unless the optional parameter `-privkey=PRIVATE_KEY` is used.  
 
 **Parameters:**
 - `<prof_name>` : Name of the profile that will be used to reinstall the dupe.
-- `<number>` : Number of the dupe to reinstall.
+- `<node>` : Number of the dupe to reinstall.
 - `[params...]` : Optional. You can put any of the next parameters (or even some or them all):
     - `-ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
     - `-rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
@@ -85,27 +85,27 @@ dupmn reinstall prof_name 1 -ip=2a02:4f8:202:2ec5::3 -privkey=4ycrW66otZHseJTLUY
 dupmn reinstall prof_name 2 -ip=123.234.245.189 -privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ -rpcport=12333 -bootstrap
 ```
 
-## <a name ="uninstall"></a> dupmn uninstall \<prof_name\> \<number|all\>
+## <a name ="uninstall"></a> dupmn uninstall \<prof_name\> \<node|all\>
 
 Uninstalls a created dupe, all the dupes with a higher number assigned (if there are any) will be pushed to fit the hole made by the uninstallation (uninstalling the dupe 1, will make the dupe 2 to become the 1, the 3 to become the 2, the 4 to become the 3, etc).
 
 **Parameters:**
 - `<prof_name>` : Name of the profile used to uninstall the dupe.
-- `<number|all>` : Number of the dupe that will be uninstalled. Optionally you can put `all` instead of a number to uninstall all the dupes of the profile.
+- `<node|all>` : Number of the dupe that will be uninstalled. Optionally you can put `all` instead of a number to uninstall all the dupes of the profile.
 
 **Usage examples:**  
 `dupmn uninstall prof_name 1`  
 `dupmn uninstall prof_name 2`  
 `dupmn uninstall prof_name all`
 
-## <a name ="bootstrap"></a> dupmn bootstrap \<prof_name\> \<number|all\> [number]
+## <a name ="bootstrap"></a> dupmn bootstrap \<prof_name\> \<node_1\> \<node_2\>
 
-Makes a copy of the blockchain from one node to a dupe, so the dupe gets instantly synced (also it's useful if the selected dupe is in the wrong chain, so it gets the right chain). Both nodes will be temporary stopped during the copy process and reactivated (unless they were already stopped) when the process is done. Optionally you can use `all` instead to apply the command to all the other nodes.
+Makes a copy of the blockchain from the node_1 to the node_2, so the node_2 gets instantly synced (also it's useful if the selected dupe is in the wrong chain, so it gets the right chain). Both nodes will be temporary stopped during the copy process and reactivated (unless they were already stopped) when the process is done. You can use the main node too (number 0), but requires it to be stopped or to have a `COIN_SERVICE` parameter in the profile.
 
 **Parameters:**
 - `<prof_name>` : Name of the profile used for the bootstrap.
-- `<number|all>` : Number of the dupe that will receive a copy of the blockchain or all the nodes (in exception of the node used for the copy).
-- `[number]` : Optional. Number of the dupe that will be used to make a copy, if no number is given it will try to use the main node (if the profile has a `COIN_SERVICE` parameter or if it is already stopped), if it can't be used, then it will use the first available dupe.
+- `<node_1>` : Number of the node that will be used to make a copy.
+- `<node_2>` : Number of the node that will receive a copy of the blockchain.
 
 **Usage examples:**  
 `dupmn bootstrap prof_name 0 1` : copy main node chain to dupe 1
@@ -146,7 +146,7 @@ Deletes an IP with the given parameters, you can check your current IPs with [`d
 `dupmn ipdel 194.58.1.76 255.255.255.0 ens3`  
 `dupmn ipdel 2001:db8:fe80::1 64 eth0`  
 
-## <a name ="rpcchange"></a> dupmn rpcchange \<prof_name\> \<number\> [port]
+## <a name ="rpcchange"></a> dupmn rpcchange \<prof_name\> \<node\> [port]
 
 Changes the rpc port of a dupe, this is only in case that by chance it causes a conflict with another application/node that uses the same port.  
 *Note: The rpc port is the one used to send commands to the wallet, not the one used to get communicated with the network.*  
@@ -154,7 +154,7 @@ Changes the rpc port of a dupe, this is only in case that by chance it causes a 
 
 **Parameters:**
 - `<prof_name>` : Name of the profile used for the rpc port change.
-- `<number>` : Number of the dupe that will have the port changed.
+- `<node>` : Number of the dupe that will have the port changed.
 - `[port]` : Optional. Number of the port that the dupe will be use, if no port is provided, it will look for an available port.
 
 **Usage examples:**  
