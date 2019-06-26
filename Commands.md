@@ -12,7 +12,7 @@ On most of the explanations, `prof_name` will be a substitute of any profile nam
 - [`dupmn ipdel <ip> <netmask> [interface]`](#ipdel)
 - [`dupmn rpcchange <prof_name> <node> [port]`](#rpcchange)
 - [`dupmn systemctlall <prof_name> <command>`](#systemctlall)
-- [`dupmn list [prof_name]`](#list)
+- [`dupmn list [prof_names...]`](#list)
 - [`dupmn swapfile <size_in_mbytes>`](#swapfile)
 - [`dupmn checkmem`](#checkmem)
 - [`dupmn help`](#help)
@@ -174,16 +174,17 @@ Applies a systemctl command to all the dupes services, if the profile has the `C
 `dupmn systemctlall prof_name stop`  
 `dupmn systemctlall prof_name restart`
 
-## <a name ="list"></a> dupmn list [prof_name]
+## <a name ="list"></a> dupmn list [prof_names...]
 
 Shows the count of created dupes of each added profile. 
 
 **Parameters:**
-- `[prof_name]` : Optional. If a profile name is provided, it will show a extended info list (MN is online, MN status, IP:PORT, rpc port and privkey) of every MN that uses this profile.
+- `[prof_names...]` : Optional. If a profile name is provided, it will show a extended info list (MN is online, MN status, IP:PORT, rpc port and privkey) of every MN that uses this profile, you can put multiple profile names.
 
 **Usage example:**  
 `dupmn list`  
-`dupmn list prof_name`
+`dupmn list prof_name`  
+`dupmn list prof_name_1 prof_name_2`
 
 ## <a name ="swapfile"></a> dupmn swapfile \<size_in_mbytes\>
 
