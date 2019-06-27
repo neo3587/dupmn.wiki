@@ -12,7 +12,7 @@ On most of the explanations, `prof_name` will be a substitute of any profile nam
 - [`dupmn ipdel <ip> <netmask> [interface]`](#ipdel)
 - [`dupmn rpcchange <prof_name> <node> [port]`](#rpcchange)
 - [`dupmn systemctlall <prof_name> <command>`](#systemctlall)
-- [`dupmn list [prof_names...]`](#list)
+- [`dupmn list [prof_names...] [params...]`](#list)
 - [`dupmn swapfile <size_in_mbytes>`](#swapfile)
 - [`dupmn checkmem`](#checkmem)
 - [`dupmn help`](#help)
@@ -174,17 +174,29 @@ Applies a systemctl command to all the dupes services, if the profile has the `C
 `dupmn systemctlall prof_name stop`  
 `dupmn systemctlall prof_name restart`
 
-## <a name ="list"></a> dupmn list [prof_names...]
+## <a name ="list"></a> dupmn list [prof_names...] [params...]
 
 Shows the count of created dupes of each added profile. 
 
 **Parameters:**
 - `[prof_names...]` : Optional. If a profile name is provided, it will show a extended info list (MN is online, MN status, IP:PORT, rpc port and privkey) of every MN that uses this profile, you can put multiple profile names.
+- `[params...]` : Optional. You can put any of the next parameters (or even some or them all):
+    - `-a`, `--all` : Use all the available params below.  
+    - `-o`, `--online` : Show if the node is active or not.  
+    - `-b`, `--blockcount` : Show the current block number.  
+    - `-s`, `--status` : Show the masternode status message.  
+    - `-i`, `--ip` : Show the ip and port.  
+    - `-r`, `--rpcport` : Show the rpc port.  
+    - `-p`, `--privkey` : Show the masternode private key.  
 
 **Usage example:**  
 `dupmn list`  
 `dupmn list prof_name`  
-`dupmn list prof_name_1 prof_name_2`
+`dupmn list prof_name_1 prof_name_2`  
+`dupmn list --all`  
+`dupmn list prof_name -a`  
+`dupmn list prof_name_1 prof_name_2 --ip --status`  
+`dupmn list prof_name_1 prof_name_2 -i -s`  
 
 ## <a name ="swapfile"></a> dupmn swapfile \<size_in_mbytes\>
 
