@@ -65,7 +65,7 @@ dupmn install prof_name --ip=123.234.245.189 --privkey=4ycrW66otZHseJTLUYnAhNZbU
 
 ## <a name ="reinstall"></a> dupmn reinstall \<prof_name\> \<node\> [params...]
 
-Reinstalls a created dupe, works at the same way as [`dupmn install`](#install), the masternode private key won't change unless the optional parameter `-privkey=PRIVATE_KEY` is used.  
+Reinstalls a created dupe, works at the same way as [`dupmn install`](#install), the masternode private key won't change unless the optional parameter `--privkey=PRIVATE_KEY` is used.  
 
 **Parameters:**
 - `<prof_name>` : Name of the profile that will be used to reinstall the dupe.
