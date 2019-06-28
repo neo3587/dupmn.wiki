@@ -196,7 +196,7 @@ Shows the count of created dupes of each added profile.
 `dupmn list --all`  
 `dupmn list prof_name -a`  
 `dupmn list prof_name_1 prof_name_2 --ip --status`  
-`dupmn list prof_name_1 prof_name_2 -i -s`  
+`dupmn list prof_name_1 prof_name_2 prof_name_3 -i -s`  
 
 ## <a name ="swapfile"></a> dupmn swapfile \<size_in_mbytes\>
 
