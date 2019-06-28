@@ -49,7 +49,7 @@ Creates a new dupe based on the parameters of the profile, it will show some det
 **Parameters:**
 - `<prof_name>` : Name of the profile that will be used to create a new dupe.
 - `[params...]` : Optional. You can put any of the next parameters (or even some or them all):
-    - `--ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
+    - `--ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. 
     - `--rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
     - `--privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
     - `--bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](#bootstrap) command).  
@@ -71,7 +71,7 @@ Reinstalls a created dupe, works at the same way as [`dupmn install`](#install),
 - `<prof_name>` : Name of the profile that will be used to reinstall the dupe.
 - `<node>` : Number of the dupe to reinstall.
 - `[params...]` : Optional. You can put any of the next parameters (or even some or them all):
-    - `--ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. Note that this parameter stills in beta state.  
+    - `--ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation.  
     - `--rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
     - `--privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
     - `--bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](#bootstrap) command). 
@@ -119,7 +119,6 @@ Shows the IPv4 and IPv6 addresses of the VPS, their netmask and the interface wh
 ## <a name ="ipadd"></a> dupmn ipadd \<ip\> \<netmask\> [interface]
 
 Adds a new IP with the given parameters, note that you may be limited by the VPS provider, your interfaces can be seen with [`dupmn iplist`](#iplist).  
-*Note: currently only supports IPv6.*
 
 **Parameters:**
 - `<ip>` : An IPv4 or IPv6.
@@ -134,7 +133,6 @@ Adds a new IP with the given parameters, note that you may be limited by the VPS
 ## <a name ="ipdel"></a> dupmn ipdel \<ip\> \<netmask\> [interface]
 
 Deletes an IP with the given parameters, you can check your current IPs with [`dupmn iplist`](#iplist).  
-*Note: currently only supports IPv6.*
 
 **Parameters:**
 - `<ip>` : An IPv4 or IPv6.
