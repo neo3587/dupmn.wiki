@@ -49,18 +49,18 @@ Creates a new dupe based on the parameters of the profile, it will show some det
 **Parameters:**
 - `<prof_name>` : Name of the profile that will be used to create a new dupe.
 - `[params...]` : Optional. You can put any of the next parameters (or even some or them all):
-    - `--ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. 
-    - `--rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
-    - `--privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
-    - `--bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](#bootstrap) command).  
+    - `-i IP`, `--ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation. 
+    - `-r RPC`, `--rpcport=RPC` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
+    - `-p KEY`, `--privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
+    - `-b`, `--bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](#bootstrap) command).  
 
 **Usage examples:**  
 ```
 dupmn install prof_name
 dupmn install prof_name --bootstrap
-dupmn install prof_name --ip=123.234.245.189
-dupmn install prof_name --ip=2a02:4f8:202:2ec5::3 --privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ
-dupmn install prof_name --ip=123.234.245.189 --privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ --rpcport=12333 --bootstrap
+dupmn install prof_name -i 123.234.245.189
+dupmn install prof_name --ip=2a02:4f8:202:2ec5::3 -p 4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ
+dupmn install prof_name -b --ip=123.234.245.189 --privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ --rpcport=12333
 ```
 
 ## <a name ="reinstall"></a> dupmn reinstall \<prof_name\> \<node\> [params...]
@@ -71,18 +71,18 @@ Reinstalls a created dupe, works at the same way as [`dupmn install`](#install),
 - `<prof_name>` : Name of the profile that will be used to reinstall the dupe.
 - `<node>` : Number of the dupe to reinstall.
 - `[params...]` : Optional. You can put any of the next parameters (or even some or them all):
-    - `--ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the installation.  
-    - `--rpcport=PORT` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the installation will be cancelled.  
-    - `--privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
-    - `--bootstrap` : Use a bootstrap during the installation to completely skip the sync process (see [`dupmn bootstrap`](#bootstrap) command). 
+    - `-i IP`, `--ip=IP` : Set a specific IPv4 or IPv6 for the node, if the IP can't be found in the system or it's already used then it will show a warning after the reinstallation. 
+    - `-r RPC`, `--rpcport=RPC` : Set a specific port instead of letting the script to find one by itself, it must be between 1024 and 49451 and not in use, otherwise the reinstallation will be cancelled.  
+    - `-p KEY`, `--privkey=KEY` : Set a specific masternode private key instead of letting the script to create a new one.  
+    - `-b`, `--bootstrap` : Use a bootstrap during the reinstallation to completely skip the sync process (see [`dupmn bootstrap`](#bootstrap) command). 
 
 **Usage examples:**  
 ```
 dupmn reinstall prof_name 1
 dupmn reinstall prof_name 2 --bootstrap
-dupmn reinstall prof_name 3 --ip=123.234.245.189
-dupmn reinstall prof_name 1 --ip=2a02:4f8:202:2ec5::3 --privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ
-dupmn reinstall prof_name 2 --ip=123.234.245.189 --privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ --rpcport=12333 --bootstrap
+dupmn reinstall prof_name 3 -i 123.234.245.189
+dupmn reinstall prof_name 1 --ip=2a02:4f8:202:2ec5::3 -p 4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ
+dupmn reinstall prof_name 2 -b --ip=123.234.245.189 --privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ --rpcport=12333
 ```
 
 ## <a name ="uninstall"></a> dupmn uninstall \<prof_name\> \<node|all\>
