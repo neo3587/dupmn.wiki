@@ -1,16 +1,16 @@
 ** **This wiki page is under construction and refers to a unreleased feature of the script** **
 
-# dupmn JSON outputs
+# dupmn JSON API
 
-The dupmn script can optionally print a json with the command results, it just requires to redirect the third file descriptor like this:
+The dupmn script can optionally print a JSON with the command results, it just requires to redirect the third file descriptor like this:
 ```
 dupmn command 3> output_file.json
 ```
-Now the json output will be inside the `output_file.json`. If you want to print it to the console screen use this:
+Now the JSON output will be inside the `output_file.json`. If you want to print it to the console screen use this:
 ```
 dupmn command 3>&1
 ```
-Note that this will combine the typical command console outputs with the json output, to just print the json output into to the command console use this:  
+Note that this will combine the typical command console outputs with the JSON output, to just print the JSON output into to the command console use this:  
 ```
 dupmn command 3>&1 &> /dev/null
 ```
