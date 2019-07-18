@@ -21,6 +21,21 @@ All the JSON outputs have no spaces and newlines, in this wiki page they will be
 
 - [Generic JSON error structure](#generic-json-error-structure)
 - [dupmn profadd <profile_file> [new_profile_name]](#dupmn-profadd)
+- [dupmn profdel <prof_name>](#profdel)
+- [dupmn install <prof_name> [params...]](#install)
+- [dupmn reinstall <prof_name> <node> [params...]](#reinstall)
+- [dupmn uninstall <prof_name> <node|all>](#uninstall)
+- [dupmn bootstrap <prof_name> <node_1> <node_2>](#bootstrap)
+- [dupmn iplist](#iplist)
+- [dupmn ipadd <ip> <netmask> [interface]](#ipadd)
+- [dupmn ipdel <ip> <netmask> [interface]](#ipdel)
+- [dupmn rpcchange <prof_name> <node> [port]](#rpcchange)
+- [dupmn systemctlall <prof_name> <command>](#systemctlall)
+- [dupmn list [prof_names...] [params...]](#list)
+- [dupmn swapfile <size_in_mbytes>](#swapfile)
+- [dupmn checkmem](#checkmem)
+- [dupmn help](#help)
+- [dupmn update](#update)
 
 ## <a name = "generic-json-error-structure"></a> Generic JSON error structure
 
