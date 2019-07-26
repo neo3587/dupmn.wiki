@@ -1,4 +1,4 @@
-** **This wiki page is under construction and refers to a unreleased feature of the script** **
+** **This wiki page is under construction and refers to a BETA feature of the script** **
 
 # dupmn JSON API
 
