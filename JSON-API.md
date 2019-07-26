@@ -120,7 +120,7 @@ These errors can appear on commands that requires a IP:
 `count` is the number of deleted dupes (if any was deleted)  
 
 #### Possible errors
-[`loading a profile`](#err-profile): can't trigger errcodes 103 and 104
+[`loading a profile`](#err-profile) (can't trigger errcodes 103 and 104)
 
 
 ## <a name = "install"></a> dupmn install <prof_name> [params...]
