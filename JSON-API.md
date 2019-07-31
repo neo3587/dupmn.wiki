@@ -93,7 +93,7 @@ These errors can appear on commands that requires a IP:
 }
 ```
 
-`retcode` value has 4 possible values depending on the `COIN_SERVICE` parameter of the `<profile_file>`:  
+`retcode`: has 4 possible values depending on the `COIN_SERVICE` parameter of the `<profile_file>`:  
 `"retcode": 0` : Everything ok.  
 `"retcode": 1` : There was a existing service with the coin name and has been set as `COIN_SERVICE`.  
 `"retcode": 2` : Tried to create a profile but the binaries (cli or daemon) couldn't be found.  
@@ -116,14 +116,42 @@ These errors can appear on commands that requires a IP:
 }
 ```
 
-`deleted` can only be false if the profile deletion is cancelled by the user (redirecting the output to /dev/null will proceed to the deletion without asking the user)  
-`count` is the number of deleted dupes (if any was deleted)  
+`deleted`: can only be false if the profile deletion is cancelled by the user (redirecting the output to /dev/null will proceed to the deletion without asking the user)  
+`count`: the number of deleted dupes (if any was deleted)  
 
 #### Possible errors
 [`loading a profile`](#err-profile) (can't trigger errcodes 103 and 104)
 
 
 ## <a name = "install"></a> dupmn install <prof_name> [params...]
+
+```
+{
+    "message": "dupe successfully installed",
+    "ip": "123.234.75.189",
+    "port": 4000,
+    "rpc": 4001,
+    "privkey": "91asdASDaSdR4nd0mK3YStr1nG",
+    "dup": 1,
+    "retcode": 0
+}
+```
+
+`dup`: number of the installed dupe  
+`retcode`: works as a 3-bit array (values from 0 to 7):  
+`"retcode": 0`: all ok  
+`"retcode": 1`: bootstrap couldn't be applied (can only appear with bootstrap flag)  
+`"retcode": 2`: warning: used IP is being used by another dupe (can only appear with the ip flag)  
+`"retcode": 3`: retcodes 1 and 2  
+`"retcode": 4`: warning: used IP doesn't seems to belong to this computer (can only appear with the ip flag)  
+`"retcode": 5`: retcodes 1 and 4  
+`"retcode": 6`: retcodes 2 and 4  
+`"retcode": 7`: retcodes 1, 2 and 4 
+
+#### Possible errors
+[`loading a profile`](#err-profile) 
+`{ "errcode": 500 }` : Can't find coin config.  
+`{ "errcode": 501 }` : A profile with FORCE_LISTEN=1 requires a IP when installing a dupe.  
 
 ## <a name = "reinstall"></a> dupmn reinstall <prof_name> <node> [params...]
 
