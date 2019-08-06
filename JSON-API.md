@@ -116,12 +116,11 @@ These errors can appear on commands that requires a IP:
 }
 ```
 
-`deleted`: can only be false if the profile deletion is cancelled by the user (redirecting the output to /dev/null will proceed to the deletion without asking the user)  
-`count`: the number of deleted dupes (if any was deleted)  
+`deleted`: can only be false if the profile deletion is cancelled by the user (redirecting the output to /dev/null will proceed to the deletion without asking the user).  
+`count`: the number of deleted dupes (if any was deleted).  
 
 #### Possible errors
-[`loading a profile`](#err-profile) (can't trigger errcodes 103 and 104)
-
+[`loading a profile`](#err-profile) (can't trigger errcodes 103 and 104).
 
 ## <a name = "install"></a> dupmn install <prof_name> [params...]
 
@@ -137,29 +136,32 @@ These errors can appear on commands that requires a IP:
 }
 ```
 
-`dup`: number of the installed dupe  
+`ip` and `port` might be null depending on the main node .conf file (extremely rare).  
+`dup`: number of the installed dupe.  
 `retcode`: works as a 3-bit array (values from 0 to 7):  
-`"retcode": 0`: all ok  
-`"retcode": 1`: bootstrap couldn't be applied (can only appear with bootstrap flag)  
-`"retcode": 2`: warning: used IP is being used by another dupe (can only appear with the ip flag)  
-`"retcode": 3`: retcodes 1 and 2  
-`"retcode": 4`: warning: used IP doesn't seems to belong to this computer (can only appear with the ip flag)  
-`"retcode": 5`: retcodes 1 and 4  
-`"retcode": 6`: retcodes 2 and 4  
-`"retcode": 7`: retcodes 1, 2 and 4 
+`"retcode": 0`: all ok.  
+`"retcode": 1`: bootstrap couldn't be applied (can only appear with bootstrap flag).  
+`"retcode": 2`: warning: used IP is being used by another dupe (can only appear with the ip flag).  
+`"retcode": 3`: retcodes 1 and 2.  
+`"retcode": 4`: warning: used IP doesn't seems to belong to this computer (can only appear with the ip flag).  
+`"retcode": 5`: retcodes 1 and 4.  
+`"retcode": 6`: retcodes 2 and 4.  
+`"retcode": 7`: retcodes 1, 2 and 4.  
 
 #### Possible errors
-[`loading a profile`](#err-profile) 
+[`loading a profile`](#err-profile).  
 `{ "errcode": 500 }` : Can't find coin config.  
 `{ "errcode": 501 }` : A profile with FORCE_LISTEN=1 requires a IP when installing a dupe.  
 
 ## <a name = "reinstall"></a> dupmn reinstall <prof_name> <node> [params...]
 
+It has the exact same JSON outputs as [`dupmn install`](#err-profile).  
+
 ## <a name = "uninstall"></a> dupmn uninstall <prof_name> <node|all>
 
 ## <a name = "bootstrap"></a> dupmn bootstrap <prof_name> <node_1> <node_2>
 
-## <a name = "iplist"></a> dupmn iplist](#iplist)
+## <a name = "iplist"></a> dupmn iplist
 
 ## <a name = "ipadd"></a> dupmn ipadd <ip> <netmask> [interface]
 
