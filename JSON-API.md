@@ -159,6 +159,20 @@ It has the exact same JSON outputs as [`dupmn install`](#err-profile).
 
 ## <a name = "uninstall"></a> dupmn uninstall <prof_name> <node|all>
 
+```
+{
+    "message": "dupe/s successfully uninstalled",
+    "count": 4,
+    "dupes": [ 1, 2, 3, 4 ]
+}
+```
+
+`dupes` is just an array with the id of the deleted dupes
+
+#### Possible errors
+[`loading a profile`](#err-profile).  
+[`selecting a dupe`](#err-dupe). 
+
 ## <a name = "bootstrap"></a> dupmn bootstrap <prof_name> <node_1> <node_2>
 
 ## <a name = "iplist"></a> dupmn iplist
