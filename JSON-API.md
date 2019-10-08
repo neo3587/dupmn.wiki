@@ -175,6 +175,28 @@ It has the exact same JSON outputs as [`dupmn install`](#err-profile).
 
 ## <a name = "bootstrap"></a> dupmn bootstrap <prof_name> <node_1> <node_2>
 
+```
+{
+    "message": "bootstrap applied",
+    "origin": {
+        "node": 0
+        "reenabled": false
+    },
+    "destiny": {
+        "node": 1
+        "reenabled": true
+    }
+}
+```
+
+`reenabled` will be true if the selected node was enabled during the command execution and could be stopped & re-enabled again.
+
+#### Possible errors
+[`loading a profile`](#err-profile).  
+[`selecting a dupe`](#err-dupe).  
+`{ "errcode": 600 }` : Cannot use the same node for bootstrap (node_1 and node_2 are the same).  
+`{ "errcode": 601 }` : Main node must be manually stopped for the bootstrap (COIN_SERVICE doesn't exists in the profile and the main node is not stopped).  
+
 ## <a name = "iplist"></a> dupmn iplist
 
 ## <a name = "ipadd"></a> dupmn ipadd <ip> <netmask> [interface]
