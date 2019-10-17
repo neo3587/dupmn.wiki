@@ -24,7 +24,7 @@ All the JSON outputs have no spaces and newlines, in this wiki page they will be
 - [dupmn profdel <prof_name>](#profdel)
 - [dupmn install <prof_name> [params...]](#install)
 - [dupmn reinstall <prof_name> <node> [params...]](#reinstall)
-- [dupmn uninstall <prof_name> <node|all>](#uninstall)
+- [dupmn uninstall <prof_name> <node...|all>](#uninstall)
 - [dupmn bootstrap <prof_name> <node_1> <node_2>](#bootstrap)
 - [dupmn iplist](#iplist)
 - [dupmn ipadd <ip> <netmask> [interface]](#ipadd)
@@ -157,7 +157,7 @@ These errors can appear on commands that requires a IP:
 
 It has the exact same JSON outputs as [`dupmn install`](#err-profile).  
 
-## <a name = "uninstall"></a> dupmn uninstall <prof_name> <node|all>
+## <a name = "uninstall"></a> dupmn uninstall <prof_name> <node...|all>
 
 ```
 {
