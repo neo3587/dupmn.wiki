@@ -5,7 +5,7 @@ On most of the explanations, `prof_name` will be a substitute of any profile nam
 - [`dupmn profdel <prof_name>`](#profdel)
 - [`dupmn install <prof_name> [params...]`](#install)
 - [`dupmn reinstall <prof_name> <node> [params...]`](#reinstall)
-- [`dupmn uninstall <prof_name> <node|all>`](#uninstall)
+- [`dupmn uninstall <prof_name> <node...|all>`](#uninstall)
 - [`dupmn bootstrap <prof_name> <node_1> <node_2>`](#bootstrap)
 - [`dupmn iplist`](#iplist)
 - [`dupmn ipadd <ip> <netmask> [interface]`](#ipadd)
@@ -85,17 +85,18 @@ dupmn reinstall prof_name 1 --ip=2a02:4f8:202:2ec5::3 -p 4ycrW66otZHseJTLUYnAhNZ
 dupmn reinstall prof_name 2 -b --ip=123.234.245.189 --privkey=4ycrW66otZHseJTLUYnAhNZbUqmTg563SMptopudegGaJUSspeQ --rpcport=12333
 ```
 
-## <a name ="uninstall"></a> dupmn uninstall \<prof_name\> \<node|all\>
+## <a name ="uninstall"></a> dupmn uninstall \<prof_name\> \<node...|all\>
 
 Uninstalls a created dupe, all the dupes with a higher number assigned (if there are any) will be pushed to fit the hole made by the uninstallation (uninstalling the dupe 1, will make the dupe 2 to become the 1, the 3 to become the 2, the 4 to become the 3, etc).
 
 **Parameters:**
 - `<prof_name>` : Name of the profile used to uninstall the dupe.
-- `<node|all>` : Number of the dupe that will be uninstalled. Optionally you can put `all` instead of a number to uninstall all the dupes of the profile.
+- `<node...|all>` : Number of the dupe/s that will be uninstalled. Optionally you can put `all` instead of a number to uninstall all the dupes of the profile.
 
 **Usage examples:**  
 `dupmn uninstall prof_name 1`  
 `dupmn uninstall prof_name 2`  
+`dupmn uninstall prof_name 1 3 4`  
 `dupmn uninstall prof_name all`
 
 ## <a name ="bootstrap"></a> dupmn bootstrap \<prof_name\> \<node_1\> \<node_2\>
